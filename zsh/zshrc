@@ -33,6 +33,15 @@ ranger() {
 alias lg='lazygit'
 alias rg='ranger'
 
+# Listado con iconos (eza); para el ls nativo usa `command ls`
+if command -v eza >/dev/null; then
+  export EZA_ICON_SPACING=2
+  alias ls='eza --icons=auto --group-directories-first'
+  alias ll='eza -la --icons=auto --group-directories-first --git'
+  alias la='eza -a --icons=auto --group-directories-first'
+  alias lt='eza --tree --level=2 --icons=auto'
+fi
+
 # ── Autocompletado estilo Warp (fzf + fzf-tab + carapace + autosuggestions + syntax) ──
 export FZF_DEFAULT_OPTS="\
 --height=40% --layout=reverse --border=rounded --margin=0,1 \
@@ -48,7 +57,7 @@ command -v fzf >/dev/null && source <(fzf --zsh)
 zstyle ':completion:*:descriptions' format '[%d]'
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:*' fzf-flags --color=bg+:#504945,bg:#282828,hl:#fe8019,fg:#ebdbb2,info:#d8a657,pointer:#fe8019,fg+:#f2e7ca,prompt:#fe8019,hl+:#fabd2f,border:#504945
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -la --color=always $realpath 2>/dev/null || ls -la $realpath'
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -la --icons=always --color=always --group-directories-first $realpath 2>/dev/null || ls -la --color=always $realpath 2>/dev/null || ls -la $realpath'
 zstyle ':fzf-tab:*' switch-group '<' '>'
 
 # carapace: completado con descripciones de subcomandos y flags

@@ -1,5 +1,5 @@
-# Gruvbox Flutter — misma fuente y colores que Terminal.app
-font-family = CartographCF Nerd Font Mono
+# Gruvbox Flutter — fuente sin parchear para que Ghostty use sus Nerd Font Symbols a tamaño completo
+font-family = Cartograph CF
 font-size = 14
 
 window-width = 148

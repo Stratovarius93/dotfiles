@@ -3,6 +3,7 @@
 # Editor, explorador de archivos y Git TUI
 brew "neovim"
 brew "ranger"
+brew "eza"
 brew "git"
 brew "lazygit"
 

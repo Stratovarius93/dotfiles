@@ -277,8 +277,8 @@ apply_ghostty() {
 
 if $APPLY_GHOSTTY; then
   step "Ghostty"
-  if [[ -f "$FONTS/CartographCFNerdFontMono-Regular.otf" ]]; then
-    GHOSTTY_FONT="CartographCF Nerd Font Mono"
+  if [[ -f "$FONTS/CartographCF-Regular.otf" ]]; then
+    GHOSTTY_FONT="Cartograph CF"
   elif [[ -f "$FONTS/CartographCFNerdFont-Regular.otf" ]]; then
     GHOSTTY_FONT="CartographCF Nerd Font"
   else
