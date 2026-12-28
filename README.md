@@ -1,6 +1,6 @@
 # dotfiles
 
-Mi configuración para desarrollar en Flutter: Neovim, Ranger, Zsh + Starship, Warp, Terminal de macOS, Ghostty y Antigravity IDE, con el tema [Gruvbox Flutter](https://github.com/Stratovarius93/gruvbox-flutter-theme).
+Mi configuración para desarrollar en Flutter: Neovim, Ranger, Zsh + Starship, Warp, Terminal de macOS, Ghostty, Antigravity IDE y RSCode, con el tema [Gruvbox Flutter](https://github.com/Stratovarius93/gruvbox-flutter-theme).
 
 | Carpeta | Destino | Cómo se instala |
 |---|---|---|
@@ -12,7 +12,7 @@ Mi configuración para desarrollar en Flutter: Neovim, Ranger, Zsh + Starship, W
 | `warp/` | `~/.warp` | copia (Warp reescribe `settings.toml`) |
 | `terminal/` | `Terminal.app` (`Gruvbox Flutter`) | importa el perfil `.terminal` como predeterminado y de inicio |
 | `ghostty/` | `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` | copia con la fuente detectada, colores Gruvbox Flutter y ventana `148×46` |
-| `antigravity/` | `~/Library/Application Support/Antigravity IDE/User` | copia de `settings.json` y `keybindings.json`, y extensiones de `extensions.txt` |
+| `antigravity/` | `~/Library/Application Support/Antigravity IDE/User` y `~/.rscode/User` | copia de `settings.json` y `keybindings.json`, y extensiones de `extensions.txt` en Antigravity IDE y RSCode |
 
 ## Instalación en una Mac nueva
 
@@ -40,7 +40,7 @@ Mi configuración para desarrollar en Flutter: Neovim, Ranger, Zsh + Starship, W
   - Si tienes Cartograph sin iconos, se los añade automáticamente y usa esa.
   - **JetBrainsMono Nerd Font** en cualquier otro caso.
 - Instala los plugins de nvim con las versiones exactas de `lazy-lock.json` y los parsers de Treesitter.
-- Si Antigravity IDE está instalado, copia su `settings.json` y `keybindings.json` (guardando un `*.backup-<fecha>` si eran distintos), instala las extensiones de [`antigravity/extensions.txt`](antigravity/extensions.txt) y empaqueta e instala el tema [Gruvbox Flutter](https://github.com/Stratovarius93/gruvbox-flutter-theme) desde su repo, porque no está en el marketplace. Si Antigravity no está instalado, se salta este paso: instálalo y vuelve a ejecutar `install.sh`.
+- Si Antigravity IDE y/o RSCode están instalados, copia su `settings.json` y `keybindings.json` (en `~/Library/Application Support/Antigravity IDE/User` y `~/.rscode/User`, guardando un `*.backup-<fecha>` si eran distintos), instala las extensiones de [`antigravity/extensions.txt`](antigravity/extensions.txt) y empaqueta e instala el tema [Gruvbox Flutter](https://github.com/Stratovarius93/gruvbox-flutter-theme) desde su repo, porque no está en el marketplace. Si alguno no está instalado, se salta: instálalo y vuelve a ejecutar `install.sh`.
 
 Se puede volver a ejecutar sin problema: lo que ya está hecho se salta. Si instalas Cartograph después, vuelve a ejecutarlo para usarla.
 
@@ -185,9 +185,9 @@ Busca también las variantes `2.0x/` y `3.0x/` de Flutter. La vista flotante usa
 
 Al salir de Claude (`/exit`) su panel se cierra solo.
 
-## Antigravity IDE
+## Antigravity IDE y RSCode
 
-[`antigravity/`](antigravity/) guarda `settings.json` (VSCodeVim con los mismos atajos que nvim, tema e iconos Gruvbox Flutter, fuente Cartograph CF), `keybindings.json` y la lista de extensiones. `install.sh` los copia e instala.
+[`antigravity/`](antigravity/) guarda `settings.json` (VSCodeVim con los mismos atajos que nvim, tema e iconos Gruvbox Flutter, fuente Cartograph CF), `keybindings.json` y la lista de extensiones. `install.sh` los copia e instala tanto en **Antigravity IDE** (`~/Library/Application Support/Antigravity IDE/User`) como en **RSCode** (`~/.rscode/User`).
 
 Si cambias la config en Antigravity, actualiza el repo con:
 

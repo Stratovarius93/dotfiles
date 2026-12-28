@@ -7,7 +7,7 @@
 #   4. Fuente: Cartograph CF con iconos si tienes Cartograph; si no, JetBrainsMono Nerd Font
 #      + perfil Gruvbox Flutter en Terminal de macOS y config de Ghostty (si se eligieron)
 #   5. Plugins de nvim (versiones de lazy-lock.json) y parsers de Treesitter
-#   6. Antigravity IDE (si está instalado): settings, atajos, extensiones y tema Gruvbox Flutter
+#   6. Antigravity IDE y RSCode (si están instalados): settings, atajos, extensiones y tema Gruvbox Flutter
 # Se puede ejecutar varias veces: lo que ya está hecho se salta.
 # Uso opcional sin preguntar: ./install.sh [--warp] [--terminal] [--ghostty] [--all]
 set -e
@@ -293,43 +293,63 @@ nvim --headless "+Lazy! restore" +qa
 nvim --headless "+TSUpdateSync" +qa
 echo "Listo"
 
-# ── 6. Antigravity IDE ────────────────────────────────────
-step "Antigravity IDE"
-AG_APP="/Applications/Antigravity IDE.app"
-AG_CLI="$AG_APP/Contents/Resources/app/bin/antigravity-ide"
-AG_USER="$HOME/Library/Application Support/Antigravity IDE/User"
-if [[ -x "$AG_CLI" ]]; then
-  mkdir -p "$AG_USER"
+# ── 6. Antigravity IDE y RSCode ───────────────────────────
+THEME_TMP=""
+THEME_VSIX=""
+build_theme_vsix() {
+  [[ -n "$THEME_VSIX" && -f "$THEME_VSIX" ]] && return 0
+  THEME_TMP=$(mktemp -d)
+  git clone -q --depth 1 https://github.com/Stratovarius93/gruvbox-flutter-theme "$THEME_TMP/theme" \
+    && (cd "$THEME_TMP/theme" && npx --yes @vscode/vsce package -o "$THEME_TMP/theme.vsix" >/dev/null 2>&1) \
+    && THEME_VSIX="$THEME_TMP/theme.vsix"
+}
+
+configure_editor() {
+  local name="$1" cli="$2" user_dir="$3"
+  step "$name"
+  if [[ ! -x "$cli" ]]; then
+    echo "$name no está instalado: instálalo y vuelve a ejecutar install.sh para copiar su config"
+    return 0
+  fi
+  mkdir -p "$user_dir"
   for f in settings.json keybindings.json; do
-    if [[ -f "$AG_USER/$f" ]] && ! cmp -s "$DOTFILES/antigravity/$f" "$AG_USER/$f"; then
-      cp "$AG_USER/$f" "$AG_USER/$f.backup-$STAMP"
-      echo "Respaldo: $AG_USER/$f.backup-$STAMP"
+    if [[ -f "$user_dir/$f" ]] && ! cmp -s "$DOTFILES/antigravity/$f" "$user_dir/$f"; then
+      cp "$user_dir/$f" "$user_dir/$f.backup-$STAMP"
+      echo "Respaldo: $user_dir/$f.backup-$STAMP"
     fi
-    cp "$DOTFILES/antigravity/$f" "$AG_USER/$f"
+    cp "$DOTFILES/antigravity/$f" "$user_dir/$f"
   done
   echo "Copiado: settings.json y keybindings.json"
-  installed=$("$AG_CLI" --list-extensions 2>/dev/null)
+  local installed ext
+  installed=$("$cli" --list-extensions 2>/dev/null || true)
   while read -r ext; do
     [[ -z "$ext" ]] && continue
     if print -r -- "$installed" | grep -qix "$ext"; then
       echo "Extensión ya instalada: $ext"
     else
-      "$AG_CLI" --install-extension "$ext" >/dev/null 2>&1 && echo "Instalada: $ext" || echo "No se pudo instalar: $ext"
+      "$cli" --install-extension "$ext" >/dev/null 2>&1 && echo "Instalada: $ext" || echo "No se pudo instalar: $ext"
     fi
   done < "$DOTFILES/antigravity/extensions.txt"
   # El tema Gruvbox Flutter no está en el marketplace: se empaqueta desde su repo
   if print -r -- "$installed" | grep -qix "stratovarius93.gruvbox-flutter-theme"; then
     echo "Extensión ya instalada: stratovarius93.gruvbox-flutter-theme"
   else
-    tmp=$(mktemp -d)
-    git clone -q --depth 1 https://github.com/Stratovarius93/gruvbox-flutter-theme "$tmp/theme"
-    (cd "$tmp/theme" && npx --yes @vscode/vsce package -o "$tmp/theme.vsix" >/dev/null 2>&1) \
-      && "$AG_CLI" --install-extension "$tmp/theme.vsix" >/dev/null 2>&1 && echo "Instalada: Gruvbox Flutter Theme" \
+    build_theme_vsix \
+      && "$cli" --install-extension "$THEME_VSIX" >/dev/null 2>&1 && echo "Instalada: Gruvbox Flutter Theme" \
       || echo "No se pudo instalar el tema Gruvbox Flutter (ver README)"
-    rm -rf "$tmp"
   fi
-else
-  echo "Antigravity IDE no está instalado: instálalo y vuelve a ejecutar install.sh para copiar su config"
+}
+
+configure_editor "Antigravity IDE" \
+  "/Applications/Antigravity IDE.app/Contents/Resources/app/bin/antigravity-ide" \
+  "$HOME/Library/Application Support/Antigravity IDE/User"
+
+configure_editor "RSCode" \
+  "/Applications/RSCode.app/Contents/Resources/app/bin/code" \
+  "$HOME/.rscode/User"
+
+if [[ -n "$THEME_TMP" ]]; then
+  rm -rf "$THEME_TMP"
 fi
 
 terminals=()
