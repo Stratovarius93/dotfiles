@@ -253,9 +253,9 @@ function M.setup()
       if win then tabs[win], fresh[win] = nil, nil end
     end,
   })
-  api.nvim_create_autocmd({ "BufModifiedSet", "DiagnosticChanged" }, {
-    group = g, callback = function() vim.cmd("silent! redrawstatus!") end,
-  })
+  local redraw = function() vim.cmd("silent! redrawstatus!") end
+  api.nvim_create_autocmd("OptionSet", { group = g, pattern = "modified", callback = redraw })
+  api.nvim_create_autocmd("DiagnosticChanged", { group = g, callback = redraw })
   -- ventanas que ya existen
   for _, win in ipairs(api.nvim_list_wins()) do
     if is_editor_win(win) then add(win, api.nvim_win_get_buf(win)); update_winbar(win) end
