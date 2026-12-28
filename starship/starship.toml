@@ -4,11 +4,12 @@ add_newline = true
 palette = "gruvbox_flutter"
 
 format = """
-[┏━](bold orange) $directory$git_branch$git_status$dart$nodejs$python$rust$golang$fill$cmd_duration$time
-[┗━](bold orange)$character"""
+[▌](orange bg:bg1)$directory$git_branch$git_status$dart$nodejs$python$rust$golang$fill$cmd_duration$time[ ](bg:bg1)
+$character"""
 
 [palettes.gruvbox_flutter]
 bg0 = "#282828"
+bg1 = "#32302f"
 bg3 = "#3c3836"
 bg5 = "#504945"
 grey = "#928374"
@@ -23,14 +24,14 @@ blue = "#7daea3"
 purple = "#d3869b"
 
 [fill]
-symbol = "━"
-style = "bg5"
+symbol = " "
+style = "bg:bg1"
 
 [time]
 disabled = false
 time_format = "%H:%M"
-style = "bold fg_soft bg:bg3"
-format = " [](bg3)[ $time]($style)[](bg3)"
+style = "bold fg_soft bg:bg1"
+format = "[ $time]($style)"
 
 [character]
 success_symbol = "[❯](bold orange)"
@@ -38,48 +39,48 @@ error_symbol = "[❯](bold red)"
 vimcmd_symbol = "[❮](bold green)"
 
 [directory]
-style = "bold blue bg:bg3"
-format = "[](bg3)[ $path]($style)[$read_only]($read_only_style)[](bg3) "
+style = "bold blue bg:bg1"
+format = "[  $path]($style)[$read_only]($read_only_style)[  ](bg:bg1)"
 truncation_length = 4
 truncation_symbol = "…/"
 read_only = " "
-read_only_style = "bold red bg:bg3"
+read_only_style = "bold red bg:bg1"
 
 [git_branch]
 symbol = " "
-style = "bold yellow bg:bg3"
-format = "[](bg3)[$symbol$branch(:$remote_branch)]($style)[](bg3) "
+style = "bold yellow bg:bg1"
+format = "[$symbol$branch(:$remote_branch)]($style)[  ](bg:bg1)"
 
 [git_status]
-style = "bold red bg:bg3"
-format = '([](bg3)[$all_status$ahead_behind]($style)[](bg3) )'
+style = "bold red bg:bg1"
+format = '([$all_status$ahead_behind]($style)[  ](bg:bg1))'
 
 [dart]
 symbol = " "
-style = "bold aqua bg:bg3"
-format = "[](bg3)[$symbol($version)]($style)[](bg3) "
+style = "bold aqua bg:bg1"
+format = "[$symbol($version)]($style)[  ](bg:bg1)"
 
 [nodejs]
 symbol = " "
-style = "bold green bg:bg3"
-format = "[](bg3)[$symbol($version)]($style)[](bg3) "
+style = "bold green bg:bg1"
+format = "[$symbol($version)]($style)[  ](bg:bg1)"
 
 [python]
 symbol = " "
-style = "bold yellow bg:bg3"
-format = "[](bg3)[$symbol($version)]($style)[](bg3) "
+style = "bold yellow bg:bg1"
+format = "[$symbol($version)]($style)[  ](bg:bg1)"
 
 [rust]
 symbol = " "
-style = "bold orange bg:bg3"
-format = "[](bg3)[$symbol($version)]($style)[](bg3) "
+style = "bold orange bg:bg1"
+format = "[$symbol($version)]($style)[  ](bg:bg1)"
 
 [golang]
 symbol = " "
-style = "bold blue bg:bg3"
-format = "[](bg3)[$symbol($version)]($style)[](bg3) "
+style = "bold blue bg:bg1"
+format = "[$symbol($version)]($style)[  ](bg:bg1)"
 
 [cmd_duration]
 min_time = 2000
-style = "bold yellow bg:bg3"
-format = " [](bg3)[ $duration]($style)[](bg3)"
+style = "bold yellow bg:bg1"
+format = "[ $duration  ]($style)"
