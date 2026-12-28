@@ -1,6 +1,7 @@
 # Gruvbox Flutter — fuente sin parchear para que Ghostty use sus Nerd Font Symbols a tamaño completo
 font-family = Cartograph CF
 font-size = 14
+font-thicken = true
 
 window-width = 148
 window-height = 46
