@@ -36,10 +36,17 @@ alias rg='ranger'
 # Listado con iconos (eza); para el ls nativo usa `command ls`
 if command -v eza >/dev/null; then
   export EZA_ICON_SPACING=2
-  alias ls='eza --icons=auto --group-directories-first'
-  alias ll='eza -la --icons=auto --group-directories-first --git'
-  alias la='eza -a --icons=auto --group-directories-first'
-  alias lt='eza --tree --level=2 --icons=auto'
+  if [[ -n "${CLAUDE_DESKTOP_ZDOTDIR:-}" ]]; then
+    alias ls='eza --icons=never --group-directories-first'
+    alias ll='eza -la --icons=never --group-directories-first --git'
+    alias la='eza -a --icons=never --group-directories-first'
+    alias lt='eza --tree --level=2 --icons=never'
+  else
+    alias ls='eza --icons=auto --group-directories-first'
+    alias ll='eza -la --icons=auto --group-directories-first --git'
+    alias la='eza -a --icons=auto --group-directories-first'
+    alias lt='eza --tree --level=2 --icons=auto'
+  fi
 fi
 
 # ── Autocompletado estilo Warp (fzf + fzf-tab + carapace + autosuggestions + syntax) ──
@@ -91,7 +98,10 @@ if [[ -n "$HOMEBREW_PREFIX" && -f "$HOMEBREW_PREFIX/share/zsh-syntax-highlightin
   ZSH_HIGHLIGHT_STYLES[arg0]='fg=#a9b665,bold'
 fi
 
-# Prompt Starship
+# Prompt Starship (usa variante sin Nerd Font dentro de la terminal de Claude Desktop)
+if [[ -n "${CLAUDE_DESKTOP_ZDOTDIR:-}" && -f "$HOME/.config/starship-plain.toml" ]]; then
+  export STARSHIP_CONFIG="$HOME/.config/starship-plain.toml"
+fi
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
 # Config local opcional por máquina (no versionada)

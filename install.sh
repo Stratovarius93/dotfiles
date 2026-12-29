@@ -124,6 +124,7 @@ link() {
 link "$DOTFILES/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/ranger" "$HOME/.config/ranger"
 link "$DOTFILES/starship/starship.toml" "$HOME/.config/starship.toml"
+link "$DOTFILES/starship/starship-plain.toml" "$HOME/.config/starship-plain.toml"
 link "$DOTFILES/zsh/zshrc" "$HOME/.zshrc"
 link "$DOTFILES/lazygit/config.yml" "$HOME/Library/Application Support/lazygit/config.yml"
 
