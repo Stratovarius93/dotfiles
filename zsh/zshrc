@@ -33,8 +33,8 @@ ranger() {
 alias lg='lazygit'
 alias rg='ranger'
 
-# Detectar terminal integrada de Claude Desktop (inicio nuevo, recarga con `source` y subshells)
-if [[ -n "${CLAUDE_DESKTOP_ZDOTDIR:-}${__claude_desktop_osc133:-}" ]]; then
+# Detectar terminal integrada de Claude Desktop (variables de integración, proceso padre o subshells)
+if [[ -n "${CLAUDE_DESKTOP_ZDOTDIR:-}${__claude_desktop_osc133:-}" ]] || [[ "$(ps -o comm= -p $PPID 2>/dev/null)" == *Claude.app* ]]; then
   export _IS_CLAUDE_DESKTOP_TERM=1
 fi
 
