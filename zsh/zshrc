@@ -33,10 +33,15 @@ ranger() {
 alias lg='lazygit'
 alias rg='ranger'
 
+# Detectar terminal integrada de Claude Desktop (inicio nuevo, recarga con `source` y subshells)
+if [[ -n "${CLAUDE_DESKTOP_ZDOTDIR:-}${__claude_desktop_osc133:-}" ]]; then
+  export _IS_CLAUDE_DESKTOP_TERM=1
+fi
+
 # Listado con iconos (eza); para el ls nativo usa `command ls`
 if command -v eza >/dev/null; then
   export EZA_ICON_SPACING=2
-  if [[ -n "${CLAUDE_DESKTOP_ZDOTDIR:-}" ]]; then
+  if [[ -n "${_IS_CLAUDE_DESKTOP_TERM:-}" ]]; then
     alias ls='eza --icons=never --group-directories-first'
     alias ll='eza -la --icons=never --group-directories-first --git'
     alias la='eza -a --icons=never --group-directories-first'
@@ -99,7 +104,7 @@ if [[ -n "$HOMEBREW_PREFIX" && -f "$HOMEBREW_PREFIX/share/zsh-syntax-highlightin
 fi
 
 # Prompt Starship (usa variante sin Nerd Font dentro de la terminal de Claude Desktop)
-if [[ -n "${CLAUDE_DESKTOP_ZDOTDIR:-}" && -f "$HOME/.config/starship-plain.toml" ]]; then
+if [[ -n "${_IS_CLAUDE_DESKTOP_TERM:-}" && -f "$HOME/.config/starship-plain.toml" ]]; then
   export STARSHIP_CONFIG="$HOME/.config/starship-plain.toml"
 fi
 command -v starship >/dev/null && eval "$(starship init zsh)"
