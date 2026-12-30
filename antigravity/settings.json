@@ -251,20 +251,26 @@
   "vim.normalModeKeyBindingsNonRecursive": [
     {
       "before": [
-        "ctrl+d"
+        "<C-d>"
       ],
       "after": [
-        "ctrl+d",
-        "M"
+        "2",
+        "0",
+        "j",
+        "z",
+        "z"
       ]
     },
     {
       "before": [
-        "ctrl+u"
+        "<C-u>"
       ],
       "after": [
-        "ctrl+u",
-        "M"
+        "2",
+        "0",
+        "k",
+        "z",
+        "z"
       ]
     },
     {
@@ -342,6 +348,30 @@
   "vim.visualModeKeyBindingsNonRecursive": [
     {
       "before": [
+        "<C-d>"
+      ],
+      "after": [
+        "2",
+        "0",
+        "j",
+        "z",
+        "z"
+      ]
+    },
+    {
+      "before": [
+        "<C-u>"
+      ],
+      "after": [
+        "2",
+        "0",
+        "k",
+        "z",
+        "z"
+      ]
+    },
+    {
+      "before": [
         "<leader>",
         "c",
         "i"
@@ -386,6 +416,10 @@
   "workbench.colorTheme": "Gruvbox Flutter Theme",
   "window.density.editorTabHeight": "compact",
   "editor.minimap.enabled": false,
+  "editor.smoothScrolling": true,
+  "editor.cursorSmoothCaretAnimation": "on",
+  "workbench.list.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": true,
   "breadcrumbs.enabled": false,
   "workbench.iconTheme": "gruvbox-flutter-icons",
   "gitlens.graph.details.location": "auto",

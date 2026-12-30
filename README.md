@@ -41,6 +41,7 @@ Mi configuración para desarrollar en Flutter: Neovim, Ranger, Zsh + Starship, W
   - **JetBrainsMono Nerd Font** en cualquier otro caso.
 - Instala los plugins de nvim con las versiones exactas de `lazy-lock.json` y los parsers de Treesitter.
 - Si Antigravity IDE y/o RSCode están instalados, copia su `settings.json` y `keybindings.json` (en `~/Library/Application Support/Antigravity IDE/User` y `~/.rscode/User`, guardando un `*.backup-<fecha>` si eran distintos), instala las extensiones de [`antigravity/extensions.txt`](antigravity/extensions.txt) y empaqueta e instala el tema [Gruvbox Flutter](https://github.com/Stratovarius93/gruvbox-flutter-theme) desde su repo, porque no está en el marketplace. Si alguno no está instalado, se salta: instálalo y vuelve a ejecutar `install.sh`.
+- Ajusta la repetición de teclado de macOS para Vim: desactiva `ApplePressAndHoldEnabled` en RSCode, Antigravity IDE y VS Code, y configura `KeyRepeat = 2` e `InitialKeyRepeat = 15`.
 
 Se puede volver a ejecutar sin problema: lo que ya está hecho se salta. Si instalas Cartograph después, vuelve a ejecutarlo para usarla.
 

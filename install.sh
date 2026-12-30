@@ -8,6 +8,7 @@
 #      + perfil Gruvbox Flutter en Terminal de macOS y config de Ghostty (si se eligieron)
 #   5. Plugins de nvim (versiones de lazy-lock.json) y parsers de Treesitter
 #   6. Antigravity IDE y RSCode (si están instalados): settings, atajos, extensiones y tema Gruvbox Flutter
+#   7. Teclado de macOS para Vim: desactiva Press-and-Hold en editores y ajusta KeyRepeat / InitialKeyRepeat
 # Se puede ejecutar varias veces: lo que ya está hecho se salta.
 # Uso opcional sin preguntar: ./install.sh [--warp] [--terminal] [--ghostty] [--all]
 set -e
@@ -352,6 +353,15 @@ configure_editor "RSCode" \
 if [[ -n "$THEME_TMP" ]]; then
   rm -rf "$THEME_TMP"
 fi
+
+# ── 7. Teclado de macOS para Vim ──────────────────────────
+step "Teclado macOS (repetición para Vim)"
+defaults write com.rokartur.rscode ApplePressAndHoldEnabled -bool false
+defaults write com.google.antigravity-ide ApplePressAndHoldEnabled -bool false
+defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false
+defaults write -g KeyRepeat -int 2
+defaults write -g InitialKeyRepeat -int 15
+echo "Configurado: ApplePressAndHoldEnabled=false (RSCode, Antigravity IDE, VS Code), KeyRepeat=2, InitialKeyRepeat=15"
 
 terminals=()
 $APPLY_WARP && terminals+=("Warp")
